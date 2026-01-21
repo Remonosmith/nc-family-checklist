@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NC Family Checklist (Education Only)</title>
+
+  <style>
+    :root{
+      --bg:#ffffff; --card:#ffffff; --text:#0b1f44; --muted:#4a5f87;
+      --accent:#0b3a8f; --border:#d6deef; --soft:#f4f7fc;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    .wrap{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 20px}
+    h1{margin:6px 0 8px;font-size:26px}
+    p{margin:8px 0;color:var(--muted);line-height:1.5}
+    .pill{display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:12px;color:var(--muted);background:var(--soft)}
+    .section{margin-top:18px}
+    .notice{background:var(--soft);border-left:4px solid var(--accent);padding:14px 16px;border-radius:12px;color:var(--muted)}
+    .grid{display:grid;gap:14px}
+    @media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}}
+    .btnrow{display:grid;gap:12px;margin-top:10px}
+    @media(min-width:720px){.btnrow{grid-template-columns:1fr 1fr}}
+    button{width:100%;padding:14px 14px;border-radius:14px;border:2px solid var(--border);background:#fff;color:var(--text);font-weight:700;cursor:pointer}
+    button.primary{border-color:var(--accent);background:#eef3ff}
+    button:hover{background:#f1f4fa}
+    ul{padding-left:18px;color:var(--muted)} li{margin:6px 0}
+    label{display:block;margin:10px 0 6px;font-weight:700}
+    input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);font-size:14px}
+    textarea{min-height:90px;resize:vertical}
+    .inline{display:flex;gap:10px;margin-top:12px;align-items:flex-start}
+    .small{font-size:12px;color:var(--muted)}
+    .divider{border-top:1px solid var(--border);margin:20px 0}
+    .status{margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff}
+    .status.ok{border-color:#b9e2c8;background:#f3fbf6;color:#124b2b}
+    .status.err{border-color:#f2c2c2;background:#fff5f5;color:#6b1a1a}
+    .hidden{display:none}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div id="pill" class="pill">NC • Education Only</div>
+      <h1>NC Family Checklist</h1>
+      <p>Short, practical education — no quotes, no pricing, no carriers, no product recommendations on this page.</p>
+
+      <div class="section notice">
+        <strong>What this page is</strong><br/>
+        Education-only checklists that help North Carolina families verify common “life admin” items people often overlook.
+      </div>
+
+      <div class="section">
+        <strong>Pick your checklist</strong>
+        <div class="btnrow">
+          <button id="btnEmployer" class="primary" type="button">
+            Work Coverage Reality Check<br/><span class="small">What can change when jobs change</span>
+          </button>
+          <button id="btnPaperwork" type="button">
+            Paperwork Readiness Check<br/><span class="small">Who to call + where documents live</span>
+          </button>
+        </div>
+        <p class="small">Your selection sets a tag so you receive the matching checklist.</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <form id="checklistForm">
+        <!-- Hidden routing fields -->
+        <input type="hidden" id="routeTag" name="route_tag" value="EMPLOYER">
+        <input type="hidden" id="city" name="city" value="">
+        <input type="hidden" id="state" name="state" value="NC">
+
+        <strong>Send me the checklist</strong>
+
+        <div class="grid two">
+          <div>
+            <label>First name</label>
+            <input id="firstName" name="first_name" placeholder="e.g., Remono" required />
+          </div>
+          <div>
+            <label>Preferred delivery</label>
+            <select id="deliveryMethod" name="delivery_method" required>
+              <option value="sms">Text message (SMS)</option>
+              <option value="email">Email</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div>
+            <label>Mobile number (SMS)</label>
+            <input id="phone" name="phone" placeholder="(704) 555-0123" />
+            <div class="small">Required if you choose Text message.</div>
+          </div>
+          <div>
+            <label>Email</label>
+            <input id="email" name="email" placeholder="name@example.com" />
+            <div class="small">Required if you choose Email.</div>
+          </div>
+        </div>
+
+        <!-- Step 2 question (education-only) -->
+        <div class="section">
+          <label>What prompted this today? (optional)</label>
+          <textarea id="promptReason" name="prompt_reason"
+            placeholder="Example: Job change, new baby, updating paperwork, family conversation…"></textarea>
+          <div class="small">Education-only context. No quotes or product recommendations are provided here.</div>
+        </div>
+
+        <div class="inline">
+          <input id="consent" name="consent" type="checkbox" required />
+          <div class="small">
+            I agree to receive the requested education-only checklist by the method selected.
+            This page does not provide quotes, pricing, carriers, or product recommendations.
+            Message/data rates may apply. Reply STOP to opt out (SMS).
+          </div>
+        </div>
+
+        <div class="section">
+          <button id="submitBtn" class="primary" type="submit">Send my checklist</button>
+          <div class="small" id="tagLine">Tag selected: EMPLOYER • State: NC</div>
+          <div id="status" class="status hidden"></div>
+        </div>
+
+        <div class="section small">
+          <strong>Privacy & records</strong><br/>
+          We store your submission (including timestamp and routing tag) for documentation and delivery.
+          To remove your record, reply “REMOVE” using the same delivery method.
+        </div>
+      </form>
+    </div>
+  </div>
+
+<script>
+  // 1) City from URL parameter
+  const params = new URLSearchParams(window.location.search);
+  const cityParam = params.get("city") || "";
+  document.getElementById("city").value = cityParam;
+  document.getElementById("pill").textContent = cityParam
+    ? `${cityParam}, NC • Education Only`
+    : "NC • Education Only";
+
+  // 2) Checklist selection sets route_tag
+  const routeTagEl = document.getElementById("routeTag");
+  const tagLineEl = document.getElementById("tagLine");
+  const btnEmployer = document.getElementById("btnEmployer");
+  const btnPaperwork = document.getElementById("btnPaperwork");
+
+  function setTag(tag){
+    routeTagEl.value = tag;
+    tagLineEl.textContent = `Tag selected: ${tag} • State: NC${cityParam ? ` • City: ${cityParam}` : ""}`;
+    btnEmployer.classList.toggle("primary", tag === "EMPLOYER");
+    btnPaperwork.classList.toggle("primary", tag === "PAPERWORK");
+  }
+
+  btnEmployer.addEventListener("click", () => setTag("EMPLOYER"));
+  btnPaperwork.addEventListener("click", () => setTag("PAPERWORK"));
+
+  // 3) Submit to n8n webhook
+  const N8N_WEBHOOK_URL = "YOUR_N8N_WEBHOOK_URL_HERE";
+
+  const form = document.getElementById("checklistForm");
+  const statusEl = document.getElementById("status");
+  const submitBtn = document.getElementById("submitBtn");
+
+  function showStatus(type, msg){
+    statusEl.className = `status ${type}`;
+    statusEl.textContent = msg;
+    statusEl.classList.remove("hidden");
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    // Basic client-side checks for delivery method
+    const delivery = document.getElementById("deliveryMethod").value;
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    if (delivery === "sms" && !phone) {
+      showStatus("err", "Please enter a mobile number for SMS delivery.");
+      return;
+    }
+    if (delivery === "email" && !email) {
+      showStatus("err", "Please enter an email address for email delivery.");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    showStatus("ok", "Submitting…");
+
+    const payload = {
+      first_name: document.getElementById("firstName").value.trim(),
+      delivery_method: delivery,
+      phone,
+      email,
+      route_tag: routeTagEl.value,
+      city: cityParam,
+      state: "NC",
+      prompt_reason: document.getElementById("promptReason").value.trim(),
+      consent: document.getElementById("consent").checked,
+      consent_timestamp: new Date().toISOString(),
+      source_url: window.location.href,
+      user_agent: navigator.userAgent
+    };
+
+    try {
+      const res = await fetch(N8N_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type":"application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const t = await res.text();
+        throw new Error(t || "Webhook error");
+      }
+
+      const data = await res.json().catch(() => ({}));
+      showStatus("ok", data.message || "Checklist sent. Check your SMS/email shortly.");
+      form.reset();
+      setTag(routeTagEl.value || "EMPLOYER");
+    } catch (err) {
+      showStatus("err", "Submission failed. Please try again in a moment.");
+      console.error(err);
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
